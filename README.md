@@ -88,6 +88,20 @@ Important current behaviors:
 - GitHub Issues are the intended shared backlog for this repository
 - lessons and patterns should be promoted into `agentMemory`
 
+## Local Gate (required to merge to main)
+
+`main` requires the `local-gate` commit status on the PR's exact head SHA. It is posted by the shared
+[`local-gate`](https://github.com/metazen11/agent-hooks#binlocal-gate--hard-local-gate-for-merges-to-main) CLI
+(agent-hooks `bin/local-gate`, needs `pytest` + `jsonschema`) running this repo's `.local-gate.json`: python
+compile, the unit suite (junit), and the `plans/` quality-gate validation from `quality-gate.yml`.
+
+```
+git push            # the head must exist on GitHub
+local-gate run      # runs the steps on HEAD and posts local-gate=success|failure on it
+```
+
+Each new push needs a new run. Dirty-tree or `--fast` runs post nothing.
+
 ## Runtime Entry Points
 
 Local runtime:

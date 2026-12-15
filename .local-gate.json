@@ -1,0 +1,7 @@
+{
+  "steps": [
+    {"name": "python compile", "cmd": "python3 -m compileall -q autonomous_pipeline scripts pipeline"},
+    {"name": "unit tests", "cmd": "python3 -m pytest -q tests --junitxml=\"$LOCAL_GATE_JUNIT\"", "junit": true},
+    {"name": "quality-gate plans (as quality-gate.yml)", "cmd": "fail=0; for f in $(find plans/ -path plans/session-handoff -prune -o -name '*.json' -print); do python3 scripts/validate_quality_gate.py \"$f\" || fail=1; done; exit $fail"}
+  ]
+}

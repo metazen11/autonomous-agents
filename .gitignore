@@ -10,3 +10,6 @@ artifacts/
 
 # agent-memory codex hook runtime state (written into cwd)
 .agent-memory-codex/
+
+# local-gate evidence (agent-hooks bin/local-gate)
+.local-gate/
